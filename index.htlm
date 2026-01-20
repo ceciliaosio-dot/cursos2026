@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Cursos IA 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f172a;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .phone-mockup {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 8px solid #1e293b;
+        }
+
+        .header-blue {
+            background: #1e40af;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .calendar-section {
+            padding: 15px;
+            background: #fff;
+        }
+
+        .grid-7 {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .day-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: #1e40af;
+            text-align: center;
+            padding-bottom: 8px;
+        }
+
+        .day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #f1f5f9;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .has-course {
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 700;
+            border: 2px solid #3b82f6;
+        }
+
+        .selected {
+            background: #1e40af !important;
+            color: white !important;
+        }
+
+        .course-list-section {
+            flex-grow: 1;
+            padding: 20px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .course-item {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .course-item:hover {
+            transform: translateX(5px);
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .badge-date {
+            font-size: 0.65rem;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-mockup">
+    <!-- Encabezado con Navegación -->
+    <div class="header-blue">
+        <div class="flex justify-between items-center mb-2">
+            <button class="nav-btn" onclick="prev()">Anterior</button>
+            <p class="text-[10px] uppercase tracking-widest opacity-80">Calendario 2026</p>
+            <button class="nav-btn" onclick="next()">Siguiente</button>
+        </div>
+        <h1 id="monthName" class="text-2xl font-black uppercase">Febrero</h1>
+    </div>
+
+    <!-- Calendario Visual -->
+    <div class="calendar-section">
+        <div class="grid-7">
+            <div class="day-label">LU</div><div class="day-label">MA</div>
+            <div class="day-label">MI</div><div class="day-label">JU</div>
+            <div class="day-label">VI</div><div class="day-label">SA</div>
+            <div class="day-label">DO</div>
+        </div>
+        <div id="calendarGrid" class="grid-7"></div>
+    </div>
+
+    <!-- Lista de Cursos Detallada -->
+    <div class="course-list-section">
+        <h2 class="text-slate-800 font-bold text-sm mb-4 flex items-center">
+            <span class="mr-2">📅</span> Cursos del mes:
+        </h2>
+        <div id="courseList">
+            <!-- Los cursos se cargan aquí -->
+        </div>
+    </div>
+
+    <!-- Botón de Acción -->
+    <div class="p-4 bg-white">
+        <button onclick="window.open('https://wa.me/tu-numero', '_blank')" class="w-full bg-blue-700 text-white py-4 rounded-2xl font-bold text-sm shadow-xl hover:bg-blue-800 transition transform active:scale-95">
+            RESERVAR MI CUPO POR WHATSAPP
+        </button>
+    </div>
+</div>
+
+<script>
+    const data = {
+        "FEBRERO": [
+            { day: 7, title: "Gestión del tiempo", type: "Taller" },
+            { day: 11, title: "IA para Recursos Humanos", type: "Especialización" },
+            { day: 14, title: "Excel GPT Integración", type: "Curso" },
+            { day: 28, title: "Webinar: Gemini Updates", type: "Gratis" }
+        ],
+        "MARZO": [
+            { day: 7, title: "Gestión del tiempo", type: "Taller" },
+            { day: 11, title: "Dinamita de Ventas con IA", type: "Especialización" },
+            { day: 14, title: "Ingeniería de Prompts", type: "Masterclass" },
+            { day: 21, title: "Excel Nivel Básico", type: "Curso" },
+            { day: 27, title: "IA para Idiomas", type: "Webinar" }
+        ]
+    };
+
+    let currentIdx = 0;
+    const months = [
+        { name: "FEBRERO", days: 28, offset: 6 }, 
+        { name: "MARZO", days: 31, offset: 6 }
+    ];
+
+    function draw() {
+        const m = months[currentIdx];
+        document.getElementById('monthName').innerText = m.name;
+        
+        // Dibujar Calendario
+        const grid = document.getElementById('calendarGrid');
+        grid.innerHTML = '';
+        const monthCourses = data[m.name];
+
+        for(let i=0; i<m.offset; i++) grid.innerHTML += '<div></div>';
+
+        for(let d=1; d<=m.days; d++) {
+            const course = monthCourses.find(c => c.day === d);
+            const div = document.createElement('div');
+            div.className = 'day' + (course ? ' has-course' : '');
+            div.innerText = d;
+            if(course) div.onclick = () => scrollToCourse(course.title);
+            grid.appendChild(div);
+        }
+
+        // Dibujar Lista de Cursos
+        const listContainer = document.getElementById('courseList');
+        listContainer.innerHTML = '';
+        
+        monthCourses.forEach(c => {
+            const item = document.createElement('div');
+            item.className = 'course-item';
+            item.id = c.title;
+            item.innerHTML = `
+                <span class="badge-date">${c.day} de ${m.name.toLowerCase()}</span>
+                <h3 class="font-bold text-slate-800 text-sm">${c.title}</h3>
+                <p class="text-[10px] text-slate-500 uppercase font-bold mt-1">${c.type}</p>
+            `;
+            listContainer.appendChild(item);
+        });
+    }
+
+    function scrollToCourse(id) {
+        const el = document.getElementById(id);
+        el.style.backgroundColor = "#dbeafe";
+        setTimeout(() => el.style.backgroundColor = "white", 1000);
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function prev() { if(currentIdx > 0) { currentIdx--; draw(); } }
+    function next() { if(currentIdx < months.length-1) { currentIdx++; draw(); } }
+
+    window.onload = draw;
+</script>
+
+</body>
+</html>
